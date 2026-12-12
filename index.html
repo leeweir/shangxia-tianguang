@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#142822" />
+    <title>上下天光 · 圆明园四十景</title>
+    <meta
+      name="description"
+      content="从后湖的一枝荷花出发，沿曲桥入书斋，登上二层平座。自由漫游圆明园上下天光，或观看一分钟晨景短片。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="上下天光 · 圆明园四十景" />
+    <meta property="og:description" content="沿曲桥入书斋，登楼回望后湖。一个可以走进去的三维园景。" />
+    <meta property="og:url" content="https://leeweir.github.io/shangxia-tianguang/" />
+    <meta property="og:image" content="https://leeweir.github.io/shangxia-tianguang/cover.jpg" />
+    <link rel="icon" type="image/svg+xml" href="./seal.svg" />
+    <link rel="preload" as="image" href="./lake.webp" fetchpriority="high" />
+    <script>
+      if (location.hostname === 'leeweir.github.io') {
+        const tracker = document.createElement('script')
+        tracker.src = 'https://cloud.umami.is/script.js'
+        tracker.async = true
+        Object.assign(tracker.dataset, {
+          websiteId: 'b72a1b50-0b5a-4d61-a9f5-d3878d826048',
+          tag: 'shangxia-tianguang',
+          domains: 'leeweir.github.io',
+          excludeSearch: 'true',
+          excludeHash: 'true',
+        })
+        document.head.append(tracker)
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-D0YMmUi9.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-BG9HZaMT.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-6z9e8vZ7.css">
+  </head>
+  <body data-mode="orbit" data-state="loading">
+    <main id="garden" aria-label="上下天光三维园景">
+      <canvas id="stage" aria-label="三维实景，拖动转动视角，双指或滚轮缩放" tabindex="0"></canvas>
+      <img id="poster" src="./lake.webp" alt="临湖楼与东西双亭倒映在后湖荷塘上" />
+      <video
+        id="film"
+        playsinline
+        webkit-playsinline
+        preload="none"
+        poster="./lake.webp"
+        aria-label="上下天光，一分钟无对白短片"
+      ></video>
+      <div id="vignette"></div>
+      <div id="veil"></div>
+      <header class="hud top">
+        <div class="identity">
+          <img src="./seal.svg" alt="" width="41" height="47" />
+          <div>
+            <h1>上下天光</h1>
+            <div class="edition">圆明园四十景</div>
+          </div>
+        </div>
+        <div class="tools">
+          <button
+            class="circle"
+            id="sound"
+            data-icon="mute"
+            aria-label="开启原声"
+            aria-pressed="false"
+          ></button>
+          <button class="circle" id="reset" data-icon="reset" aria-label="复位视角"></button>
+          <button class="circle" id="guide" data-icon="info" aria-label="游览说明"></button>
+          <button class="circle" id="full" data-icon="full" aria-label="全屏"></button>
+        </div>
+      </header>
+      <div id="loading" role="status">
+        <span>正在载入园景</span><span id="percent">0%</span>
+        <div class="track"><i></i></div>
+      </div>
+      <div id="notice" hidden>当前为图览模式 <button id="retry">重试三维加载</button></div>
+      <div id="toast" role="status"></div>
+      <div id="pad" class="hud" aria-label="拖动摇杆行走"><i></i></div>
+      <footer class="hud bottom">
+        <section id="locator" aria-label="切换景别">
+          <button class="arrow" id="prev" data-icon="left" aria-label="上一景"></button>
+          <button id="location" aria-label="打开选景">
+            <span id="counter">02 <b></b> 11</span>
+            <span id="viewname" aria-live="polite">水天一色</span>
+          </button>
+          <button class="arrow" id="next" data-icon="right" aria-label="下一景"></button>
+        </section>
+        <div id="modes" role="group" aria-label="游览方式">
+          <button id="orbit" data-icon="orbit" aria-pressed="true">环览</button>
+          <button id="walk" data-icon="walk" aria-pressed="false">漫游</button>
+          <button id="watch" data-icon="play" aria-pressed="false">观影</button>
+        </div>
+        <div id="transport">
+          <button id="pause" aria-label="暂停" data-icon="pause"></button>
+          <span id="elapsed">00:00</span>
+          <input id="time" type="range" min="0" max="60" step="0.05" value="0" aria-label="影片进度" />
+          <span>01:00</span>
+          <button id="leave">退出观影</button>
+        </div>
+        <button id="select" aria-label="选景">
+          <span class="thumbs"
+            ><img alt="" src="./views/lotus.webp" /><img alt="" src="./views/bridge.webp" /><img
+              alt=""
+              src="./views/study.webp"
+          /></span>
+          <span id="action">选景</span><span data-icon="up"></span>
+        </button>
+      </footer>
+      <button id="reveal" class="circle" data-icon="eye" aria-label="显示控制栏"></button>
+    </main>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <header>
+        <div>
+          <p id="eyebrow">上下天光</p>
+          <h2 id="panelTitle">十一景</h2>
+        </div>
+        <button id="close" class="circle" data-icon="close" aria-label="关闭"></button>
+      </header>
+      <div id="contents"></div>
+    </dialog>
+    <template id="help">
+      <div class="intro">
+        <p>
+          清晨，从后湖望去，曲桥在楼前向两边展开。沿西桥经过饮和亭，穿过月台，可走进书斋。东廊有一架木梯，登楼后能看见一盘未下完的棋。
+        </p>
+        <dl>
+          <dt>环览</dt>
+          <dd>拖动画面，滚轮或双指缩放。选景可切换 11 个原片机位，按左右方向键逐景浏览。</dd>
+          <dt>漫游</dt>
+          <dd>用 WASD、方向键或左侧摇杆行走，拖动转头。按住 Shift 快走，点「移步」可直达木梯和棋席。</dd>
+          <dt>观影</dt>
+          <dd>播放一分钟短片《上下天光》。按空格暂停，点「退出观影」回到当前镜头的三维场景。</dd>
+          <dt>画面</dt>
+          <dd>R 复位，H 隐藏或显示控制栏，F 全屏。轻点画面也可切换控制栏。</dd>
+        </dl>
+        <details>
+          <summary>关于这次复原</summary>
+          <p>
+            以乾隆中期圆明园后湖北岸的「上下天光」为蓝本。楼阁、月台和双亭取自项目中的三维建筑模型。室内陈设、彩画、楼梯和远景为艺术推演，不能作为实测依据。
+          </p>
+          <p>
+            布局参考贺艳《再现·圆明园⑥　上下天光》。环境与部分材质取自 Poly Haven，树冠取自 Rico Cilliers 的
+            Tree Small 02。原声为《湖平水色》。
+          </p>
+        </details>
+      </div>
+    </template>
+    <noscript>请开启 JavaScript 以游览三维园景。<a href="./film.mp4">观看短片</a></noscript>
+  </body>
+</html>
