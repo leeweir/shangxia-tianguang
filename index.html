@@ -15,7 +15,9 @@
     <meta property="og:url" content="https://leeweir.github.io/shangxia-tianguang/" />
     <meta property="og:image" content="https://leeweir.github.io/shangxia-tianguang/cover.jpg" />
     <link rel="icon" type="image/svg+xml" href="./seal.svg" />
-    <link rel="preload" as="image" href="./lake.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./world/light/lake.webp" media="(pointer: coarse), (max-width: 779px)" fetchpriority="high" />
+    <link rel="preload" as="fetch" href="./world/light/palace.glb" media="(pointer: coarse), (max-width: 779px)" crossorigin />
+    <link rel="preload" as="fetch" href="./world/light/banks.glb" media="(pointer: coarse), (max-width: 779px)" crossorigin />
     <script>
       if (location.hostname === 'leeweir.github.io') {
         const tracker = document.createElement('script')
@@ -31,20 +33,22 @@
         document.head.append(tracker)
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-CtBG8A4x.js"></script>
+    <script type="module" crossorigin src="./assets/index-C6yViWO7.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-B_4pY1Ih.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-6z9e8vZ7.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BMtwhNbF.css">
   </head>
   <body data-mode="orbit" data-state="loading">
     <main id="garden" aria-label="上下天光三维园景">
       <canvas id="stage" aria-label="三维实景，拖动转动视角，双指或滚轮缩放" tabindex="0"></canvas>
-      <img id="poster" src="./lake.webp" alt="临湖楼与东西双亭倒映在后湖荷塘上" />
+      <picture>
+        <source id="mobile-poster" media="(pointer: coarse), (max-width: 779px)" srcset="./world/light/lake.webp" />
+        <img id="poster" src="./lake.webp" fetchpriority="high" alt="临湖楼与东西双亭倒映在后湖荷塘上" />
+      </picture>
       <video
         id="film"
         playsinline
         webkit-playsinline
         preload="none"
-        poster="./lake.webp"
         aria-label="上下天光，一分钟无对白短片"
       ></video>
       <div id="vignette"></div>
@@ -100,9 +104,9 @@
         </div>
         <button id="select" aria-label="选景">
           <span class="thumbs"
-            ><img alt="" src="./views/lotus.webp" /><img alt="" src="./views/bridge.webp" /><img
+            ><img alt="" src="./world/light/thumb-lotus.webp" /><img alt="" src="./world/light/thumb-bridge.webp" /><img
               alt=""
-              src="./views/study.webp"
+              src="./world/light/thumb-study.webp"
           /></span>
           <span id="action">选景</span><span data-icon="up"></span>
         </button>
